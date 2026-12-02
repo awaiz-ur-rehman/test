@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · UniTransit</title>
+  <meta name="description" content="Sign in to UniTransit, the smart university transportation system.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-body" data-page="public.login" data-root="./">
+  <div class="auth-shell">
+    <aside class="auth-side">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="13" rx="2.5"/>
+            <path d="M3 11h18"/>
+            <circle cx="7.5" cy="19.5" r="1.6"/>
+            <circle cx="16.5" cy="19.5" r="1.6"/>
+            <path d="M7 7.5h3.5M13.5 7.5H17"/>
+          </svg>
+        </span>
+        <span class="site-brand-name">Uni<span>Transit</span></span>
+      </a>
+
+      <div class="auth-side-body">
+        <span class="hero-badge"><span class="dot-live"></span>Smart university transportation</span>
+        <h1>One account.<br><em>Every bus, on time.</em></h1>
+        <p>
+          UniTransit puts routes, timetables, live bus status, estimated arrival times and
+          crowding levels in one place for students, drivers and the transport office.
+        </p>
+
+        <div class="auth-side-features">
+          <div class="auth-side-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 20 6.5"/></svg>
+            <span>Track your bus from the driver's latest stop check-in, with the exact update time.</span>
+          </div>
+          <div class="auth-side-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 20 6.5"/></svg>
+            <span>See the estimated arrival time and occupancy before you walk to the stop.</span>
+          </div>
+          <div class="auth-side-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 20 6.5"/></svg>
+            <span>Drivers record arrivals in two taps; the transport office manages every record.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-side-foot">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5l7 3v6c0 4.4-3 7.5-7 8.9-4-1.4-7-4.5-7-8.9v-6l7-3Z"/>
+        </svg>
+        <span>Academic simulation · data stays in this browser</span>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2>Sign in</h2>
+          <p>Students sign in with their roll number. Staff use the ID issued by the transport office.</p>
+        </div>
+
+        <div id="login-banner" class="hidden"></div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <label class="field">
+            <span class="field-label">Roll number / ID</span>
+            <input class="input" type="text" name="userId" id="login-id" autocomplete="username"
+                   placeholder="e.g. 25F-1234, D-101 or A-001" maxlength="20" autofocus>
+            <span class="field-error" data-error-for="userId"></span>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Password</span>
+            <div class="password-wrap">
+              <input class="input" type="password" name="password" id="login-password"
+                     autocomplete="current-password" placeholder="Your password" maxlength="40">
+              <button class="password-toggle" type="button" id="password-toggle" aria-label="Show password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+                  <circle cx="12" cy="12" r="2.6"/>
+                </svg>
+              </button>
+            </div>
+            <span class="field-error" data-error-for="password"></span>
+          </label>
+
+          <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+        </form>
+
+        <div class="demo-panel">
+          <div class="demo-panel-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="8" r=".7"/>
+            </svg>
+            Demo accounts
+          </div>
+          <p class="demo-note">Click an account to fill the form. These credentials exist only in this browser.</p>
+          <div class="demo-list">
+            <button class="demo-item" type="button" data-demo-user="25F-6503" data-demo-pass="student123">
+              <span class="demo-item-role">Student</span>
+              <span class="demo-item-id">25F-6503</span>
+              <span class="demo-item-pass">student123</span>
+            </button>
+            <button class="demo-item" type="button" data-demo-user="D-101" data-demo-pass="driver123">
+              <span class="demo-item-role">Driver</span>
+              <span class="demo-item-id">D-101</span>
+              <span class="demo-item-pass">driver123</span>
+            </button>
+            <button class="demo-item" type="button" data-demo-user="A-001" data-demo-pass="admin123">
+              <span class="demo-item-role">Admin</span>
+              <span class="demo-item-id">A-001</span>
+              <span class="demo-item-pass">admin123</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-alt">
+          <span>No account? The transport office creates one.</span>
+          <button class="reset-demo" type="button" id="reset-demo">Reset demo data</button>
+        </div>
+
+        <p class="auth-legal">
+          UniTransit is an academic project built with a Local Storage data layer.
+          Passwords are stored as salted hashes in this browser only; this is not
+          production-grade authentication and no data leaves this device.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/eta.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/routes.js"></script>
+  <script src="assets/js/buses.js"></script>
+  <script src="assets/js/schedules.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/trips.js"></script>
+  <script src="assets/js/issues.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/student.js"></script>
+  <script src="assets/js/driver.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
