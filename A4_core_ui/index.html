@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniTransit · Smart university transportation</title>
+  <meta name="description" content="UniTransit brings routes, timetables, live bus status, ETA and occupancy into one system for students, drivers and the transport office.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="public-body" data-page="public.home" data-root="./">
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="13" rx="2.5"/>
+          <path d="M3 11h18"/>
+          <circle cx="7.5" cy="19.5" r="1.6"/>
+          <circle cx="16.5" cy="19.5" r="1.6"/>
+          <path d="M7 7.5h3.5M13.5 7.5H17"/>
+        </svg>
+      </span>
+      <span class="site-brand-name">Uni<span>Transit</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#roles">For every role</a>
+      <a class="btn btn--primary btn--sm" id="home-cta" href="login.html">Sign in</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge"><span class="dot-live"></span>Smart university transportation system</span>
+        <h1>Know where the bus is,<br><em>before you leave.</em></h1>
+        <p class="hero-lead">
+          UniTransit replaces printed timetables and notice-board announcements with one
+          system for routes, schedules, live bus status, estimated arrival times and
+          crowding — built for students, driven by drivers and managed by the transport office.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="login.html">Sign in to UniTransit</a>
+          <a class="btn btn--ghost btn--lg" href="#roles">See the three dashboards</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">3</div>
+            <div class="hero-stat-label">Dedicated dashboards</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">2 taps</div>
+            <div class="hero-stat-label">To record a stop</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">30 s</div>
+            <div class="hero-stat-label">Update to student view</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-card" aria-hidden="true">
+        <div class="preview-head">
+          <span class="preview-title">Live tracking</span>
+          <span class="badge badge--warn"><span class="dot"></span>Delayed</span>
+        </div>
+        <div class="preview-bus">
+          <span class="avatar">UT</span>
+          <div>
+            <div class="preview-bus-no">UT-27 · City Centre Express</div>
+            <div class="preview-bus-route">Last reported: Railway Colony · 3 min ago</div>
+          </div>
+        </div>
+        <div class="preview-stops">
+          <div class="preview-stop is-done">
+            <span class="preview-stop-dot"></span>
+            <span class="preview-stop-name">City Centre</span>
+            <span class="preview-stop-time">08:00</span>
+          </div>
+          <div class="preview-stop is-done">
+            <span class="preview-stop-dot"></span>
+            <span class="preview-stop-name">Railway Colony</span>
+            <span class="preview-stop-time">08:09</span>
+          </div>
+          <div class="preview-stop is-now">
+            <span class="preview-stop-dot"></span>
+            <span class="preview-stop-name">Main Gate</span>
+            <span class="preview-stop-time">08:21</span>
+          </div>
+          <div class="preview-stop">
+            <span class="preview-stop-dot"></span>
+            <span class="preview-stop-name">Library Chowk</span>
+            <span class="preview-stop-time">08:30</span>
+          </div>
+        </div>
+        <div class="preview-foot">
+          <span>ETA = scheduled time + recorded delay</span>
+          <span class="badge badge--danger">High occupancy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section" id="features">
+    <div class="landing-inner">
+      <div class="landing-head">
+        <span class="eyebrow">Built for the whole service</span>
+        <h2>Everything the daily commute needs</h2>
+        <p>
+          Route and timetable information, driver stop check-ins, delay calculations,
+          occupancy levels and issue handling all share one data layer, so a change
+          made by one role is visible to everyone who needs it.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+            </svg>
+          </span>
+          <h3>Tracking from real updates</h3>
+          <p>Each stop check-in records the arrival, the delay and the time. Students see the last reported stop — never a fake GPS position.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+            </svg>
+          </span>
+          <h3>Arrival times that react</h3>
+          <p>ETA is calculated from the scheduled stop time plus the delay at the latest check-in, and recalculated on every update.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/>
+              <path d="M16 5.3a3 3 0 0 1 0 5.6M17.6 14.7c2 .6 3.4 2.3 3.4 4.5"/>
+            </svg>
+          </span>
+          <h3>Occupancy before boarding</h3>
+          <p>Drivers report Low, Medium, High or Full, so students can pick a bus with space instead of guessing at the stop.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>
+            </svg>
+          </span>
+          <h3>Notices that reach the right students</h3>
+          <p>Delays, breakdowns, cancelled departures and route changes create notifications for the affected route automatically.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>
+              <path d="M6.8 12.4l2.6-3.2 2 2L15.6 7"/>
+            </svg>
+          </span>
+          <h3>One monitoring view</h3>
+          <p>The transport office sees every bus, its trip state, occupancy, last stop and update time — with stale updates flagged.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>
+            </svg>
+          </span>
+          <h3>Issues with a paper trail</h3>
+          <p>Students report delays, crowding or stop conditions; administrators review, respond and track the status to resolved.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section landing-section--soft" id="roles">
+    <div class="landing-inner">
+      <div class="landing-head">
+        <span class="eyebrow">Role-based access</span>
+        <h2>One system, three focused workspaces</h2>
+        <p>Every sign-in is checked against the stored role, and each dashboard only exposes the functions that role is allowed to use.</p>
+      </div>
+      <div class="role-grid">
+        <article class="role-card">
+          <span class="role-tag">Students</span>
+          <h3>Know your journey</h3>
+          <p class="small muted">Your assigned route, live bus status, ETA at any stop, occupancy and the notices that affect you.</p>
+          <ul>
+            <li>Routes and stops in travelling order</li>
+            <li>Timetable by day of the week</li>
+            <li>Track the bus and estimate arrival</li>
+            <li>Report an issue and follow its status</li>
+          </ul>
+        </article>
+        <article class="role-card">
+          <span class="role-tag">Drivers</span>
+          <h3>Report in two taps</h3>
+          <p class="small muted">Your assigned bus and route, the scheduled times, and a stop check-in screen built for the driver's seat.</p>
+          <ul>
+            <li>Today's departures and trip control</li>
+            <li>Record arrival at each stop in order</li>
+            <li>Set bus status and occupancy</li>
+            <li>Start and end the journey</li>
+          </ul>
+        </article>
+        <article class="role-card">
+          <span class="role-tag">Administrators</span>
+          <h3>Run the whole service</h3>
+          <p class="small muted">Students, drivers, buses, routes, stops, schedules, monitoring, announcements and issue reports.</p>
+          <ul>
+            <li>Assign drivers, buses and student routes</li>
+            <li>Build routes and set stop order</li>
+            <li>Monitor every bus in one table</li>
+            <li>Publish announcements and answer reports</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>UniTransit · Smart University Transportation System</span>
+    <span>SE1001 course project · <span data-year>2026</span> · <a href="login.html">Sign in</a></span>
+  </footer>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/eta.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/routes.js"></script>
+  <script src="assets/js/buses.js"></script>
+  <script src="assets/js/schedules.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/trips.js"></script>
+  <script src="assets/js/issues.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/student.js"></script>
+  <script src="assets/js/driver.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
