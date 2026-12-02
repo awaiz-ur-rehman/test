@@ -1,0 +1,161 @@
+PASS BB-01 Student logs in with valid credentials -> Redirected to /student/dashboard.html
+PASS BB-02 Driver and Administrator log in and reach role dashboards -> /driver/dashboard.html ; /admin/dashboard.html
+PASS BB-03 Login with both fields empty -> User ID is required. | Password is required. | URL /login.html
+PASS BB-04 Login with correct ID and wrong password -> Sign-in failedIncorrect password. Please try again.
+PASS BB-05 Unknown ID and deactivated account are refused -> Sign-in failedNo account was found with that roll number or  | Sign-in failedThis account has been deactivated. Please contact the tr
+PASS BB-06 Student cannot open an Administrator page -> Final URL /student/dashboard.html
+PASS BB-07 Protected page without a session -> /login.html?reason=session | Sign in requiredThat page is only availa
+PASS BB-08 Session expiry at 29 min and 31 min of inactivity -> 29 min stays=true; 31 min → /login.html?reason=session
+PASS BB-09 Add student: roll no. 2/3 chars, name 2/3 chars, password 3/4 chars, duplicate -> AB/8c/5c→rejected; ABC/2c/5c→rejected; ABD/8c/3c→rejected; 25F-6503/8c/5c→rejected; ABC/3c/4c→accepted
+PASS BB-10 Newly created student can log in and sees the account -> Logged in, URL /student/dashboard.html
+PASS BB-11 Add bus: capacity 9, 10, 120, 121, 0, empty -> 9→rejected; 10→accepted; 120→accepted; 121→rejected; 0→rejected; →rejected
+PASS BB-12 Student issue report: 14, 15, 500, 501 characters; empty category (value set directly to bypass the textarea maxlength) -> 14c/Delay→rejected; 15c/Delay→saved; 500c/Delay→saved; 501c/Delay→rejected; 20c/no-cat→rejected
+PASS BB-13 Driver starts trip, checks in with status Delayed; student sees notification and tracking update -> check-ins=3, bus=Delayed/High, delay notification=1, student sees "Delayed"=true, tracking shows Main Gate=true
+PASS BB-14 Script tag in issue report is escaped, not executed -> window.__xss=undefined; literal text displayed=true
+PASS BB-15 Pages have no horizontal overflow at 360×740 -> login=360px, student=360px, tracking=360px, monitoring=360px
+PASS WB-01 Delay calculation incl. midnight wrap and invalid input -> 8, -5, 10, -10, 0
+PASS WB-02 ETA = scheduled time + delay across midnight -> 00:10, 23:50, 08:30, 00:00, 23:59
+PASS WB-03 Time parser limits -> 0, 1439, null, null, null, null | isTime: true,false,false
+PASS WB-04 Salted hash verify: correct, wrong, malformed, unique salt -> true, false, false, false, true, true
+PASS WB-05 Start-trip guard clauses -> That schedule entry no longer exists. | This departure is not assigned to you. | You have already started this departure. | started | You have already started this departure.
+PASS WB-06 Stop check-in order, duplicate, delay and disruption path -> out-of-order:false; first:true; duplicate:false; breakdown state:Delayed / Disrupted; notifications +1; unknown stop:false
+PASS WB-07 Loop over route stops: 0, 1, many and all iterations -> nextStop index sequence 0→1→2→3→4→null; extra:rejected; end:true/false
+PASS WB-08 Each bus status ⇒ notification type; unchanged status ⇒ none -> delay, breakdown, service, none, none
+PASS WB-09 Double-booking window: 29 min conflict, 30 min no conflict, midnight wrap -> 29 min: bus=true,driver=true; 30 min: bus=false,driver=false; midnight: true
+PASS WB-10 Route stop management and delete protection -> move-up:false; duplicate:false; removeStop timetable cleaned:true; delete used route:false (This route is used by 2 schedule entries. Cancel or remove them first.)
+PASS WB-11 Data layer CRUD and ID generation loop (0, 1, many records) -> ID-001→ID-002→ID-003; duplicate throws=true; update missing=null; delete missing=false
+PASS WB-12 Corrupted Local Storage is handled without crashing -> loadData=null, exception=false
+PASS WB-13 All login branches: empty id, empty pw, unknown, deactivated, wrong pw, success, case-insensitive ID -> Enter your roll number | Enter your password to | No account was found w | This account has been  | Incorrect password. Pl | OK
+PASS WB-14 Formatting helpers incl. invalid values -> On schedule,+5 min,−5 min,+1 h 15 min,−2 h ; Every day,Weekdays,No days selected,Weekends ; 12:00 AM,12:00 PM,—
+PASS WB-15 Stale-update rule: 4 min fresh, 6 min stale, no timestamp stale -> false,true,true ; true,false
+PASS WB-16 Cancelling a schedule with an active trip -> cancel1=true; cancel2=false; trip=Cancelled; notifications +2; start cancelled=false
+PASS BB-16 Admin announcement: message 9 and 10 chars; student sees it -> 9 chars error="Message must be at least 10 characters."; student sees announcement=true
+PASS BB-17 Student reports issue; Administrator responds; student sees status and response -> initial status=Open; student sees Resolved=true; sees response=true
+PASS BB-18 All 18 screens (student 5, driver 3, admin 10) load without script errors -> 18 pages opened; failures: none
+
+TOTAL 34  PASS 34  FAIL 0
+{
+ "totalPct": 76.7,
+ "functionsPct": 81,
+ "files": [
+  {
+   "file": "admin.js",
+   "statementsPct": 62,
+   "functions": 144,
+   "functionsHit": 111,
+   "functionsPct": 77.1
+  },
+  {
+   "file": "app.js",
+   "statementsPct": 63.4,
+   "functions": 10,
+   "functionsHit": 6,
+   "functionsPct": 60
+  },
+  {
+   "file": "auth.js",
+   "statementsPct": 76.6,
+   "functions": 20,
+   "functionsHit": 14,
+   "functionsPct": 70
+  },
+  {
+   "file": "buses.js",
+   "statementsPct": 76.2,
+   "functions": 19,
+   "functionsHit": 15,
+   "functionsPct": 78.9
+  },
+  {
+   "file": "data.js",
+   "statementsPct": 99.2,
+   "functions": 13,
+   "functionsHit": 12,
+   "functionsPct": 92.3
+  },
+  {
+   "file": "driver.js",
+   "statementsPct": 75.2,
+   "functions": 26,
+   "functionsHit": 23,
+   "functionsPct": 88.5
+  },
+  {
+   "file": "eta.js",
+   "statementsPct": 89.4,
+   "functions": 15,
+   "functionsHit": 13,
+   "functionsPct": 86.7
+  },
+  {
+   "file": "issues.js",
+   "statementsPct": 84.1,
+   "functions": 14,
+   "functionsHit": 12,
+   "functionsPct": 85.7
+  },
+  {
+   "file": "notifications.js",
+   "statementsPct": 85.3,
+   "functions": 16,
+   "functionsHit": 14,
+   "functionsPct": 87.5
+  },
+  {
+   "file": "routes.js",
+   "statementsPct": 73.9,
+   "functions": 24,
+   "functionsHit": 22,
+   "functionsPct": 91.7
+  },
+  {
+   "file": "schedules.js",
+   "statementsPct": 67.6,
+   "functions": 28,
+   "functionsHit": 22,
+   "functionsPct": 78.6
+  },
+  {
+   "file": "storage.js",
+   "statementsPct": 82.4,
+   "functions": 33,
+   "functionsHit": 23,
+   "functionsPct": 69.7
+  },
+  {
+   "file": "student.js",
+   "statementsPct": 88.3,
+   "functions": 56,
+   "functionsHit": 47,
+   "functionsPct": 83.9
+  },
+  {
+   "file": "trips.js",
+   "statementsPct": 78.5,
+   "functions": 29,
+   "functionsHit": 26,
+   "functionsPct": 89.7
+  },
+  {
+   "file": "ui.js",
+   "statementsPct": 90.4,
+   "functions": 43,
+   "functionsHit": 34,
+   "functionsPct": 79.1
+  },
+  {
+   "file": "utils.js",
+   "statementsPct": 90.3,
+   "functions": 32,
+   "functionsHit": 27,
+   "functionsPct": 84.4
+  },
+  {
+   "file": "validation.js",
+   "statementsPct": 84.3,
+   "functions": 19,
+   "functionsHit": 17,
+   "functionsPct": 89.5
+  }
+ ]
+}

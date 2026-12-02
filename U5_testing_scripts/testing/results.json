@@ -1,0 +1,469 @@
+{
+  "results": [
+    {
+      "id": "BB-01",
+      "type": "Positive",
+      "tech": "Use-case based",
+      "title": "Student logs in with valid credentials",
+      "steps": "Open login.html; enter 25F-6503 / student123; click Sign in",
+      "expected": "Redirected to student/dashboard.html",
+      "actual": "Redirected to /student/dashboard.html",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-02",
+      "type": "Positive",
+      "tech": "Use-case based",
+      "title": "Driver and Administrator log in and reach role dashboards",
+      "steps": "Log in as D-101/driver123, then (new session) A-001/admin123",
+      "expected": "Driver → /driver/dashboard.html; Admin → /admin/dashboard.html",
+      "actual": "/driver/dashboard.html ; /admin/dashboard.html",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-03",
+      "type": "Negative",
+      "tech": "Equivalence partitioning (invalid: empty)",
+      "title": "Login with both fields empty",
+      "steps": "Open login.html; click Sign in with empty fields",
+      "expected": "\"User ID is required.\" and \"Password is required.\" shown; no login",
+      "actual": "User ID is required. | Password is required. | URL /login.html",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-04",
+      "type": "Negative",
+      "tech": "Equivalence partitioning (invalid: wrong password)",
+      "title": "Login with correct ID and wrong password",
+      "steps": "Enter 25F-6503 / wrong123; click Sign in",
+      "expected": "Alert \"Incorrect password. Please try again.\"; stays on login",
+      "actual": "Sign-in failedIncorrect password. Please try again.",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-05",
+      "type": "Negative",
+      "tech": "Equivalence partitioning (invalid: unknown / deactivated)",
+      "title": "Unknown ID and deactivated account are refused",
+      "steps": "Login as NOUSER/abc123; then login as 25F-9900/student123 (deactivated)",
+      "expected": "\"No account was found…\" and \"This account has been deactivated…\"",
+      "actual": "Sign-in failedNo account was found with that roll number or  | Sign-in failedThis account has been deactivated. Please contact the tr",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-06",
+      "type": "Negative",
+      "tech": "Error handling / access control",
+      "title": "Student cannot open an Administrator page",
+      "steps": "Login as student; manually open /admin/dashboard.html",
+      "expected": "Redirected to the student dashboard (no admin data shown)",
+      "actual": "Final URL /student/dashboard.html",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-07",
+      "type": "Negative",
+      "tech": "Error handling / access control",
+      "title": "Protected page without a session",
+      "steps": "With empty storage open /driver/dashboard.html directly",
+      "expected": "Redirected to login.html?reason=session with \"Sign in required\" notice",
+      "actual": "/login.html?reason=session | Sign in requiredThat page is only availa",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-08",
+      "type": "Boundary",
+      "tech": "Boundary value analysis (30-minute session timeout)",
+      "title": "Session expiry at 29 min and 31 min of inactivity",
+      "steps": "Login; set lastActivity to now−29 min, reload; then set now−31 min, reload",
+      "expected": "29 min: stays logged in; 31 min: session ended and user redirected to login.html",
+      "actual": "29 min stays=true; 31 min → /login.html?reason=session",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-09",
+      "type": "Boundary",
+      "tech": "BVA + Equivalence partitioning (Add student form)",
+      "title": "Add student: roll no. 2/3 chars, name 2/3 chars, password 3/4 chars, duplicate",
+      "steps": "Admin → Students → Add student; try values at/around each limit",
+      "expected": "Invalid values rejected with message; valid minimum values (ABC / Ali / 4-char password) accepted; duplicate roll number rejected",
+      "actual": "AB/8c/5c→rejected; ABC/2c/5c→rejected; ABD/8c/3c→rejected; 25F-6503/8c/5c→rejected; ABC/3c/4c→accepted",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-10",
+      "type": "Use case",
+      "tech": "Use-case based (end-to-end)",
+      "title": "Newly created student can log in and sees the account",
+      "steps": "Admin creates student ZZ-100 / \"Test Student\" / pw \"test1\"; logout; login with the new account",
+      "expected": "New student reaches student dashboard",
+      "actual": "Logged in, URL /student/dashboard.html",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-11",
+      "type": "Boundary",
+      "tech": "Boundary value analysis (bus capacity 10–120)",
+      "title": "Add bus: capacity 9, 10, 120, 121, 0, empty",
+      "steps": "Admin → Buses → Add bus; enter capacities 9,10,120,121,0 and empty",
+      "expected": "9, 121, 0 and empty rejected; 10 and 120 accepted",
+      "actual": "9→rejected; 10→accepted; 120→accepted; 121→rejected; 0→rejected; →rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-12",
+      "type": "Boundary",
+      "tech": "Boundary value analysis (issue description 15–500 chars)",
+      "title": "Student issue report: 14, 15, 500, 501 characters; empty category (value set directly to bypass the textarea maxlength)",
+      "steps": "Student → Issues; submit description lengths 14,15,500,501; and no category",
+      "expected": "14, 501 and missing category rejected; 15 and 500 accepted",
+      "actual": "14c/Delay→rejected; 15c/Delay→saved; 500c/Delay→saved; 501c/Delay→rejected; 20c/no-cat→rejected",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-13",
+      "type": "Use case",
+      "tech": "Use-case based / integration (Driver → Student)",
+      "title": "Driver starts trip, checks in with status Delayed; student sees notification and tracking update",
+      "steps": "Driver D-101: Start trip → confirm → Arrived at stop with status Delayed + occupancy High; then student 25F-3037 (route R-01) opens Notifications and Tracking",
+      "expected": "Check-in saved; notification \"Bus … Delayed\" appears for R-01 student; tracking shows last reported stop",
+      "actual": "check-ins=3, bus=Delayed/High, delay notification=1, student sees \"Delayed\"=true, tracking shows Main Gate=true",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-14",
+      "type": "Negative",
+      "tech": "Error handling (XSS / script injection in input)",
+      "title": "Script tag in issue report is escaped, not executed",
+      "steps": "Student submits description \"<img src=x onerror=window.__xss=1>\" (padded to 15+ chars); view reports",
+      "expected": "Text shown literally; window.__xss stays undefined",
+      "actual": "window.__xss=undefined; literal text displayed=true",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-15",
+      "type": "Boundary",
+      "tech": "Responsive layout (360 px mobile viewport)",
+      "title": "Pages have no horizontal overflow at 360×740",
+      "steps": "Open login, student dashboard, tracking, admin monitoring at 360 px width",
+      "expected": "document width ≤ viewport width on all pages",
+      "actual": "login=360px, student=360px, tracking=360px, monitoring=360px",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-01",
+      "type": "White-box",
+      "tech": "Branch / path coverage (ETA.delayFor)",
+      "title": "Delay calculation incl. midnight wrap and invalid input",
+      "steps": "Call ETA.delayFor with: +8 late, 5 early, 23:55→00:05 (next day), 00:05→23:55, invalid date",
+      "expected": "+8, −5, +10, −10, 0",
+      "actual": "8, -5, 10, -10, 0",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-02",
+      "type": "White-box",
+      "tech": "Statement + boundary (ETA.addMinutes / toClock)",
+      "title": "ETA = scheduled time + delay across midnight",
+      "steps": "addMinutes(\"23:50\",20), addMinutes(\"00:10\",−20), addMinutes(\"08:30\",0), toClock(1440), toClock(−1)",
+      "expected": "00:10, 23:50, 08:30, 00:00, 23:59",
+      "actual": "00:10, 23:50, 08:30, 00:00, 23:59",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-03",
+      "type": "White-box",
+      "tech": "Boundary + condition coverage (Utils.parseTimeToMinutes, Validation.isTime)",
+      "title": "Time parser limits",
+      "steps": "Parse 00:00, 23:59, 24:00, 12:60, \"abc\", \"\"",
+      "expected": "0, 1439, null, null, null, null",
+      "actual": "0, 1439, null, null, null, null | isTime: true,false,false",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-04",
+      "type": "White-box",
+      "tech": "Branch coverage (Utils password hashing)",
+      "title": "Salted hash verify: correct, wrong, malformed, unique salt",
+      "steps": "createPasswordHash(\"pw\"); verify \"pw\", \"PW\", with malformed stored value; hash twice",
+      "expected": "true, false, false; two hashes differ; plain text not stored",
+      "actual": "true, false, false, false, true, true",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-05",
+      "type": "White-box",
+      "tech": "Branch coverage (Trips.start)",
+      "title": "Start-trip guard clauses",
+      "steps": "Call Trips.start for: missing schedule, wrong driver, bus/driver already active, valid, then duplicate start",
+      "expected": "Each guard returns its own error; valid start creates \"In Progress\" trip",
+      "actual": "That schedule entry no longer exists. | This departure is not assigned to you. | You have already started this departure. | started | You have already started this departure.",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-06",
+      "type": "White-box",
+      "tech": "Branch / path coverage (Trips.checkIn)",
+      "title": "Stop check-in order, duplicate, delay and disruption path",
+      "steps": "Start SCH-01; check in stop 3 first (out of order); stop 1 OK; stop 1 again; stop 2 with Breakdown; unknown stop",
+      "expected": "Out-of-order rejected; duplicate rejected; Breakdown sets trip \"Delayed / Disrupted\" and raises a notification",
+      "actual": "out-of-order:false; first:true; duplicate:false; breakdown state:Delayed / Disrupted; notifications +1; unknown stop:false",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-07",
+      "type": "White-box",
+      "tech": "Loop testing (Trips.checkIn / nextStop over all stops)",
+      "title": "Loop over route stops: 0, 1, many and all iterations",
+      "steps": "Start SCH-01 (5 stops); check in every stop in order; then try a 6th check-in and end trip",
+      "expected": "nextStop null after 5; 6th check-in rejected; end succeeds; second end rejected",
+      "actual": "nextStop index sequence 0→1→2→3→4→null; extra:rejected; end:true/false",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-08",
+      "type": "White-box",
+      "tech": "Condition coverage (Trips.checkIn disrupted flag, Notifications.busStatusChanged)",
+      "title": "Each bus status ⇒ notification type; unchanged status ⇒ none",
+      "steps": "Call busStatusChanged for Delayed, Breakdown, Not in Service, On Time and an unchanged Delayed→Delayed",
+      "expected": "delay, breakdown, service notifications; none for On Time and unchanged",
+      "actual": "delay, breakdown, service, none, none",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-09",
+      "type": "White-box",
+      "tech": "Boundary + branch (Schedules.conflicts)",
+      "title": "Double-booking window: 29 min conflict, 30 min no conflict, midnight wrap",
+      "steps": "Keep only SCH-01 (bus/driver at T) so other seeded entries cannot interfere; test new entries at T+29, T+30 on a shared day; and 23:50 vs 00:10",
+      "expected": "Conflict at 29 min, none at 30 min; midnight pair (20 min apart) conflicts",
+      "actual": "29 min: bus=true,driver=true; 30 min: bus=false,driver=false; midnight: true",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-10",
+      "type": "White-box",
+      "tech": "Branch coverage (Routes.addStop/moveStop/removeStop/remove)",
+      "title": "Route stop management and delete protection",
+      "steps": "moveStop first stop \"up\"; addStop duplicate; remove stop; delete route used by schedules/students",
+      "expected": "Top move rejected; duplicate rejected; removed stop also removed from schedule times; route delete blocked",
+      "actual": "move-up:false; duplicate:false; removeStop timetable cleaned:true; delete used route:false (This route is used by 2 schedule entries. Cancel or remove them first.)",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-11",
+      "type": "White-box",
+      "tech": "Statement + loop coverage (DB.nextId / createRecord / updateRecord / deleteRecord)",
+      "title": "Data layer CRUD and ID generation loop (0, 1, many records)",
+      "steps": "On empty collection call nextId; create 2 records; duplicate ID; update/delete missing ID",
+      "expected": "ID-001 → ID-002 → ID-003; duplicate throws; missing update=null; missing delete=false",
+      "actual": "ID-001→ID-002→ID-003; duplicate throws=true; update missing=null; delete missing=false",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-12",
+      "type": "White-box",
+      "tech": "Branch coverage (DB.readDocument error path)",
+      "title": "Corrupted Local Storage is handled without crashing",
+      "steps": "Write invalid JSON into the DB key; call DB.loadData(true); then hasData",
+      "expected": "loadData returns null, no exception thrown",
+      "actual": "loadData=null, exception=false",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-13",
+      "type": "White-box",
+      "tech": "Path coverage (Auth.login)",
+      "title": "All login branches: empty id, empty pw, unknown, deactivated, wrong pw, success, case-insensitive ID",
+      "steps": "Call Auth.login with each input class",
+      "expected": "Seven distinct results; success stores session",
+      "actual": "Enter your roll number | Enter your password to | No account was found w | This account has been  | Incorrect password. Pl | OK",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-14",
+      "type": "White-box",
+      "tech": "Branch coverage (Utils.formatDuration/formatDays/relativeTime)",
+      "title": "Formatting helpers incl. invalid values",
+      "steps": "formatDuration(0,5,−5,75,−120); formatDays all/weekdays/empty/weekend; to12Hour(\"00:00\",\"12:00\",\"bad\")",
+      "expected": "On schedule,+5 min,−5 min,+1 h 15 min,−2 h; Every day,Weekdays,No days selected,Weekends; 12:00 AM,12:00 PM,—",
+      "actual": "On schedule,+5 min,−5 min,+1 h 15 min,−2 h ; Every day,Weekdays,No days selected,Weekends ; 12:00 AM,12:00 PM,—",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-15",
+      "type": "White-box",
+      "tech": "Condition coverage (ETA.isStale, ETA.isOperatingToday)",
+      "title": "Stale-update rule: 4 min fresh, 6 min stale, no timestamp stale",
+      "steps": "isStale at now−4 min, now−6 min, null; isOperatingToday for listed/unlisted day",
+      "expected": "false, true, true; true/false",
+      "actual": "false,true,true ; true,false",
+      "status": "Pass"
+    },
+    {
+      "id": "WB-16",
+      "type": "White-box",
+      "tech": "Statement coverage (Trips.cancelForSchedule / Schedules.cancel)",
+      "title": "Cancelling a schedule with an active trip",
+      "steps": "Start SCH-01; cancel SCH-01 via Schedules.cancel; cancel again; try to start cancelled schedule",
+      "expected": "Trip becomes Cancelled; notification raised; second cancel rejected; start rejected",
+      "actual": "cancel1=true; cancel2=false; trip=Cancelled; notifications +2; start cancelled=false",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-16",
+      "type": "Boundary",
+      "tech": "Boundary value analysis (announcement message 10–500 chars)",
+      "title": "Admin announcement: message 9 and 10 chars; student sees it",
+      "steps": "Admin → Announcements; publish message of 9 chars, then 10 chars to All students; login as student and open Notifications",
+      "expected": "9 chars rejected; 10 chars published and visible to student",
+      "actual": "9 chars error=\"Message must be at least 10 characters.\"; student sees announcement=true",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-17",
+      "type": "Use case",
+      "tech": "Use-case based (Issue reporting life-cycle)",
+      "title": "Student reports issue; Administrator responds; student sees status and response",
+      "steps": "Student submits report; Admin → Issue reports → Review → status Resolved + response; student reopens Issues page",
+      "expected": "Report stored as Open; after review student sees Resolved and the response text",
+      "actual": "initial status=Open; student sees Resolved=true; sees response=true",
+      "status": "Pass"
+    },
+    {
+      "id": "BB-18",
+      "type": "Positive",
+      "tech": "Smoke test (all screens)",
+      "title": "All 18 screens (student 5, driver 3, admin 10) load without script errors",
+      "steps": "Login as each role and open every page of that role",
+      "expected": "No JavaScript exception; page shell rendered on every screen",
+      "actual": "18 pages opened; failures: none",
+      "status": "Pass"
+    }
+  ],
+  "coverage": {
+    "totalPct": 76.7,
+    "functionsPct": 81,
+    "files": [
+      {
+        "file": "admin.js",
+        "statementsPct": 62,
+        "functions": 144,
+        "functionsHit": 111,
+        "functionsPct": 77.1
+      },
+      {
+        "file": "app.js",
+        "statementsPct": 63.4,
+        "functions": 10,
+        "functionsHit": 6,
+        "functionsPct": 60
+      },
+      {
+        "file": "auth.js",
+        "statementsPct": 76.6,
+        "functions": 20,
+        "functionsHit": 14,
+        "functionsPct": 70
+      },
+      {
+        "file": "buses.js",
+        "statementsPct": 76.2,
+        "functions": 19,
+        "functionsHit": 15,
+        "functionsPct": 78.9
+      },
+      {
+        "file": "data.js",
+        "statementsPct": 99.2,
+        "functions": 13,
+        "functionsHit": 12,
+        "functionsPct": 92.3
+      },
+      {
+        "file": "driver.js",
+        "statementsPct": 75.2,
+        "functions": 26,
+        "functionsHit": 23,
+        "functionsPct": 88.5
+      },
+      {
+        "file": "eta.js",
+        "statementsPct": 89.4,
+        "functions": 15,
+        "functionsHit": 13,
+        "functionsPct": 86.7
+      },
+      {
+        "file": "issues.js",
+        "statementsPct": 84.1,
+        "functions": 14,
+        "functionsHit": 12,
+        "functionsPct": 85.7
+      },
+      {
+        "file": "notifications.js",
+        "statementsPct": 85.3,
+        "functions": 16,
+        "functionsHit": 14,
+        "functionsPct": 87.5
+      },
+      {
+        "file": "routes.js",
+        "statementsPct": 73.9,
+        "functions": 24,
+        "functionsHit": 22,
+        "functionsPct": 91.7
+      },
+      {
+        "file": "schedules.js",
+        "statementsPct": 67.6,
+        "functions": 28,
+        "functionsHit": 22,
+        "functionsPct": 78.6
+      },
+      {
+        "file": "storage.js",
+        "statementsPct": 82.4,
+        "functions": 33,
+        "functionsHit": 23,
+        "functionsPct": 69.7
+      },
+      {
+        "file": "student.js",
+        "statementsPct": 88.3,
+        "functions": 56,
+        "functionsHit": 47,
+        "functionsPct": 83.9
+      },
+      {
+        "file": "trips.js",
+        "statementsPct": 78.5,
+        "functions": 29,
+        "functionsHit": 26,
+        "functionsPct": 89.7
+      },
+      {
+        "file": "ui.js",
+        "statementsPct": 90.4,
+        "functions": 43,
+        "functionsHit": 34,
+        "functionsPct": 79.1
+      },
+      {
+        "file": "utils.js",
+        "statementsPct": 90.3,
+        "functions": 32,
+        "functionsHit": 27,
+        "functionsPct": 84.4
+      },
+      {
+        "file": "validation.js",
+        "statementsPct": 84.3,
+        "functions": 19,
+        "functionsHit": 17,
+        "functionsPct": 89.5
+      }
+    ]
+  }
+}
